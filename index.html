@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HELEN SYSTEMS — Computer Education & Website Builder</title>
+  
+  <meta name="description" content="HELEN SYSTEMS — Computer Education: conducting all job oriented computer education. Website builder & training centre at Sivagangai." />
+ <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+
+  <style>
+    /* ====== Basic reset ====== */
+    :root{
+      --yellow: #FFD54A;
+      --yellow-dark: #FFB300;
+      --bg: #fffaf0;
+      --text: #222;
+      --muted: #555;
+      --card: #ffffff;
+      --accent-contrast: #1a1a1a;
+      --max-width: 1100px;
+      --radius: 14px;
+      --gap: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg) 0%, #fff 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    .container{max-width:var(--max-width); margin:28px auto; padding:0 20px;}
+
+    /* ====== Header ====== */
+    header{
+      background: linear-gradient(90deg, var(--yellow) 0%, var(--yellow-dark) 100%);
+      border-radius: calc(var(--radius) + 6px);
+      padding:18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      margin-bottom:22px;
+    }
+    .header-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:var(--max-width); margin:0 auto;}
+    .brand{
+      display:flex; align-items:center; gap:14px;
+    }
+    .logo{
+      width:64px; height:64px; border-radius:12px; background:#fff9e6; display:flex; align-items:center; justify-content:center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+      font-weight:700; color:var(--accent-contrast); font-size:20px;
+    }
+    .brand h1{font-size:20px; margin:0; color:var(--accent-contrast); letter-spacing:0.6px;}
+    .brand p{margin:0; font-size:12px; color:var(--accent-contrast); opacity:0.95;}
+
+    nav{display:flex; gap:12px; align-items:center;}
+    nav a{background:transparent; padding:8px 12px; border-radius:8px; text-decoration:none; color:var(--accent-contrast); font-weight:600;}
+    .cta{background:var(--accent-contrast); color:var(--yellow); padding:9px 14px; border-radius:10px; text-decoration:none; font-weight:700; box-shadow: 0 6px 14px rgba(0,0,0,0.06);}
+
+    /* hamburger for small screens */
+    .hamburger{display:none; cursor:pointer; width:44px; height:44px; border-radius:10px; align-items:center; justify-content:center; background:transparent; border:1px solid rgba(0,0,0,0.06)}
+    .hamburger span{display:block; width:20px; height:2px; background:var(--accent-contrast); margin:3px 0; border-radius:2px;}
+
+    /* ====== Hero ====== */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:22px;
+      align-items:center;
+      margin-bottom:24px;
+    }
+    .hero-card{
+      background:var(--card);
+      padding:24px;
+      border-radius:var(--radius);
+      box-shadow:0 10px 30px rgba(0,0,0,0.06);
+    }
+    .hero h2{margin:0 0 8px 0; font-size:28px;}
+    .hero p{margin:0 0 16px 0; color:var(--muted)}
+    .badges{display:flex; gap:10px; flex-wrap:wrap;}
+    .badge{background:linear-gradient(180deg,#fff,#fff7de); padding:8px 12px; border-radius:999px; font-weight:700; font-size:13px; border:1px solid rgba(0,0,0,0.04)}
+
+    /* right column small stats / quick contact */
+    .quick{
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .card-compact{background:#fff; padding:14px; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.04);}
+    .stat{font-weight:800; font-size:18px;}
+    .muted{color:var(--muted); font-size:13px;}
+
+    /* ====== Sections ====== */
+    section{margin-bottom:22px;}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+    .service{background:linear-gradient(180deg,#ffffff,#fffaf0); padding:18px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.04)}
+    .service h3{margin:0 0 8px 0;}
+    .service p{margin:0; color:var(--muted); font-size:14px;}
+
+    /* Map responsive */
+    .map-wrap{border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.06);}
+    .map-wrap iframe{width:100%; height:380px; border:0; display:block;}
+
+    /* Contact form */
+    .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px;}
+    input[type="text"], input[type="email"], textarea{
+      width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(0,0,0,0.08); font-size:14px;
+      background: #fff;
+    }
+    textarea{min-height:120px; resize:vertical;}
+    .btn{display:inline-block; padding:10px 14px; border-radius:10px; background:var(--accent-contrast); color:var(--yellow); text-decoration:none; font-weight:700; border:none; cursor:pointer;}
+    .small{font-size:13px; color:var(--muted)}
+
+    /* Footer */
+    footer{margin-top:28px; padding:18px; border-radius:12px; background:linear-gradient(180deg,#fff,#fffaf0); box-shadow:0 10px 30px rgba(0,0,0,0.04);}
+
+    /* ====== Responsive ====== */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr 320px;}
+      .grid-3{grid-template-columns:repeat(2,1fr);}
+    }
+    @media (max-width:720px){
+      .header-inner{flex-direction:column; align-items:flex-start; gap:12px;}
+      nav{display:none}
+      .hamburger{display:flex}
+      .hero{grid-template-columns:1fr; padding:8px 0}
+      .grid-3{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .hero-card{padding:18px}
+    }
+
+    /* mobile nav open */
+    .mobile-nav{
+      display:none;
+      background: rgba(0,0,0,0.02);
+      padding:12px;
+      border-radius:12px;
+      margin-top:8px;
+    }
+    .mobile-nav a{display:block; padding:10px 8px; border-radius:8px; text-decoration:none; color:var(--accent-contrast); font-weight:600}
+    .show{display:block}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand" aria-label="Helen Systems">
+        <div class="logo" aria-hidden="true">HS</div>
+        <div>
+          <h1>HELEN SYSTEMS</h1>
+          <p>Computer Education • Website Builder • Job Oriented Training</p>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#map">Location</a>
+        <a href="#contact" class="cta">Contact Us</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" title="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="container">
+      <div id="mobileNav" class="mobile-nav" aria-hidden="true">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#map">Location</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card" aria-labelledby="hero-title">
+        <h2 id="hero-title">Learn Practical Computer Skills. Get Job Ready.</h2>
+        <p>HELEN SYSTEMS offers hands-on, job-oriented computer education and website building services — tailored for students and professionals in Sivagangai and nearby areas.</p>
+
+        <div class="badges" aria-hidden="true">
+          <div class="badge">Short-term Courses</div>
+          <div class="badge">Live Projects</div>
+          <div class="badge">Placement Assistance</div>
+        </div>
+
+        <hr style="margin:16px 0; border:none; height:1px; background:rgba(0,0,0,0.04)">
+
+        <h3 style="margin:0 0 10px 0">What we do</h3>
+        <ul style="margin:0 0 12px 20px; color:var(--muted)">
+          <li>Computer fundamentals & MS Office</li>
+          <li>Web design & development (HTML/CSS/JS)</li>
+          <li>Job-oriented short-term diploma courses</li>
+        </ul>
+
+        <a href="#contact" class="btn" style="margin-top:8px">Enroll / Contact</a>
+      </div>
+
+      <aside class="quick">
+        <div class="card-compact">
+          <div class="stat">Location</div>
+          <div class="muted">2/32 Ajeesh Street, Bus Stand Back Side Street, Sivagangai</div>
+        </div>
+
+        <div class="card-compact">
+          <div class="stat">Call Us</div>
+          <div style="margin-top:6px">
+            <a href="tel:04575245814" style="text-decoration:none; color:var(--accent-contrast); font-weight:700; display:block;">04575 - 245814</a>
+            <a href="tel:+919842606836" style="text-decoration:none; color:var(--muted); display:block; margin-top:6px;">+91 98426 06836</a>
+          </div>
+        </div>
+
+        <div class="card-compact">
+          <div class="stat">Email</div>
+          <div style="margin-top:6px">
+            <a href="mailto:helensystems2005@gmail.com" style="text-decoration:none; color:var(--accent-contrast); display:block;">helensystems2005@gmail.com</a>
+            <a href="mailto:danielrajeshkumar@gmail.com" style="text-decoration:none; color:var(--muted); display:block; margin-top:6px;">danielrajeshkumar@gmail.com</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="hero-card" style="padding:20px;">
+        <h2 style="margin-top:4px">About HELEN SYSTEMS</h2>
+        <p class="small">HELEN SYSTEMS is a website builder company and computer education institution focusing on practical, job-oriented training. We combine classroom learning with real projects so learners can build portfolios and secure employment.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h2 style="margin:0 0 12px 0">Services</h2>
+      <div class="grid-3">
+        <article class="service" aria-labelledby="s1">
+          <h3 id="s1">Computer Education</h3>
+          <p>Comprehensive computer courses for beginners to advanced learners — MS Office, Typing, Basics of Computers and more. Focused on employability.</p>
+        </article>
+
+        <article class="service" aria-labelledby="s2">
+          <h3 id="s2">Website Building</h3>
+          <p>Professional static & dynamic website development. We build responsive sites with modern HTML/CSS/JS and CMS options on request.</p>
+        </article>
+
+        <article class="service" aria-labelledby="s3">
+          <h3 id="s3">Job Oriented Programs</h3>
+          <p>Short-term, hands-on programs designed to prepare students for real jobs — projects, CV help and interview readiness practice included.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MAP & LOCATION -->
+    <section id="map">
+      <h2 style="margin:0 0 12px 0">Location</h2>
+      <div class="map-wrap">
+        <!-- Provided iframe (responsive) -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3931.0065768986074!2d78.4873997750174!3d9.849813775601003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00face38fe0799%3A0x68eb569826c963dd!2sHelen%20Systems!5e0!3m2!1sen!2sin!4v1719302019665!5m2!1sen!2sin"
+          width="600" height="450"
+          style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Helen Systems location on Google Maps">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 style="margin:0 0 12px 0">Contact / Enrol</h2>
+
+      <div class="hero-card" style="padding:18px;">
+        <form id="contactForm" onsubmit="return handleSubmit(event)">
+          <div class="contact-grid">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" type="text" placeholder="Your name" required />
+            </div>
+
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" type="text" placeholder="04575-245814 or +91..." required />
+            </div>
+
+            <div style="grid-column:1/-1">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" required />
+            </div>
+
+            <div style="grid-column:1/-1">
+              <label for="message">Message / Course interested in</label>
+              <textarea id="message" placeholder="Tell us which course you'd like or ask a question..."></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <button class="btn" type="submit">Send Enquiry</button>
+            <button type="button" class="btn" style="background:transparent; color:var(--accent-contrast); border:1px solid rgba(0,0,0,0.06);" onclick="copyEmail()">Copy Email</button>
+            <div class="small">Or email: <strong>helensystems2005@gmail.com</strong></div>
+          </div>
+
+          <div id="formMsg" style="margin-top:12px; color:green; display:none;"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex; gap:22px; align-items:flex-start; flex-wrap:wrap; justify-content:space-between">
+        <div>
+          <strong>HELEN SYSTEMS</strong>
+          <div class="small" style="margin-top:6px">2/32 Ajeesh Street, Bus Stand Back Side Street, Sivagangai</div>
+          <div style="margin-top:8px">
+            <a href="tel:04575245814" style="text-decoration:none; font-weight:700; display:block;">04575 - 245814</a>
+            <a href="tel:+919842606836" style="text-decoration:none; color:var(--muted); display:block; margin-top:4px;">+91 98426 06836</a>
+          </div>
+        </div>
+
+        <div class="small" style="max-width:420px">
+          <div><strong>Website</strong>: <a href="https://www.helensystems.com" target="_blank" rel="noopener noreferrer">www.helensystems.com</a></div>
+          <div style="margin-top:6px"><strong>Emails</strong>: <a href="mailto:helensystems2005@gmail.com">helensystems2005@gmail.com</a>, <a href="mailto:danielrajeshkumar@gmail.com">danielrajeshkumar@gmail.com</a></div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px; text-align:center; color:var(--muted); font-size:13px">
+        © <span id="year"></span> HELEN SYSTEMS — All rights reserved.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Populate year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const hamb = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    let navOpen = false;
+    hamb.addEventListener('click', () => {
+      navOpen = !navOpen;
+      mobileNav.classList.toggle('show', navOpen);
+      mobileNav.setAttribute('aria-hidden', !navOpen);
+    });
+
+    // Simple form handling (client-side)
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // Minimal validation
+      if(!name || !email || !phone){
+        showMsg('Please fill name, email and phone.', 'red');
+        return false;
+      }
+      // For demo: prepare a mailto link so visitors can send using their mail client
+      const subject = encodeURIComponent('Enquiry from website - ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\\nPhone: ' + phone + '\\nEmail: ' + email + '\\n\\nMessage:\\n' + message);
+      const mailto = 'mailto:helensystems2005@gmail.com?subject=' + subject + '&body=' + body;
+      // open mail client
+      window.location.href = mailto;
+
+      showMsg('Mail client opened. If it did not open, please email helensystems2005@gmail.com manually.', 'green');
+      return false;
+    }
+
+    function showMsg(text, color){
+      const el = document.getElementById('formMsg');
+      el.style.display = 'block';
+      el.style.color = color;
+      el.textContent = text;
+      setTimeout(()=>{ el.style.display='none'; }, 8000);
+    }
+
+    function copyEmail(){
+      const email = 'helensystems2005@gmail.com';
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(email).then(()=> {
+          showMsg('Email copied to clipboard: ' + email, 'green');
+        }).catch(()=> {
+          showMsg('Unable to copy. Please copy manually: ' + email, 'red');
+        });
+      } else {
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showMsg('Email copied to clipboard: ' + email, 'green');
+        } catch {
+          showMsg('Copy failed. Please copy manually: ' + email, 'red');
+        }
+        ta.remove();
+      }
+    }
+  </script>
+</body>
+</html>
